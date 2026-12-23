@@ -1,0 +1,133 @@
+[2026-11-22 21:53:39] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban', Array)
+#2 {main}
+
+[2026-11-22 21:53:41] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban', Array)
+#2 {main}
+
+[2026-11-22 21:53:44] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban', Array)
+#2 {main}
+
+[2026-11-22 21:55:42] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban', Array)
+#2 {main}
+
+[2026-11-22 21:55:42] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:42] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:42] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:42] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:42] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:42] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:44] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban', Array)
+#2 {main}
+
+[2026-11-22 21:55:44] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:44] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:44] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:44] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:45] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:59] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban', Array)
+#2 {main}
+
+[2026-11-22 21:55:59] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:59] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:59] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:59] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 21:55:59] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(101): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban/kanban/...', Array)
+#2 {main}
+
+[2026-11-22 23:30:33] App\Core\HttpException: Données invalides. in C:\laragon\www\kanban\app\Core\HttpException.php:44
+#0 C:\laragon\www\kanban\app\Support\Validator.php(222): App\Core\HttpException::unprocessable('Donn\xC3\xA9es invali...', Array)
+#1 C:\laragon\www\kanban\app\Controllers\Api\MemberApiController.php(32): App\Support\Validator->validateOrFail()
+#2 C:\laragon\www\kanban\app\Core\ApiRouter.php(57): App\Controllers\Api\MemberApiController->store('10')
+#3 C:\laragon\www\kanban\index.php(87): App\Core\ApiRouter::dispatch('/api/boards/10/...', Array)
+#4 {main}
+
+[2026-11-22 23:47:07] App\Core\HttpException: Ce lien de consultation est invalide ou a été révoqué. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Controllers\Web\ReadOnlyBoardController.php(21): App\Core\HttpException::notFound('Ce lien de cons...')
+#1 C:\laragon\www\kanban\app\Core\WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show('not-a-token')
+#2 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/view/not-a-tok...', Array)
+#3 {main}
+
+[2026-11-22 23:57:19] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'l.token_cipher' in 'field list' in C:\laragon\www\kanban\app\Core\Database.php:62
+#0 C:\laragon\www\kanban\app\Core\Database.php(62): PDO->prepare('SELECT m.*, (SE...')
+#1 C:\laragon\www\kanban\app\Core\Database.php(75): App\Core\Database::run('SELECT m.*, (SE...', Array)
+#2 C:\laragon\www\kanban\app\Models\Member.php(20): App\Core\Database::fetchAll('SELECT m.*, (SE...', Array)
+#3 C:\laragon\www\kanban\app\Models\Board.php(159): App\Models\Member::listForBoard(10)
+#4 C:\laragon\www\kanban\app\Controllers\Web\BoardController.php(61): App\Models\Board::fullView(10, Array)
+#5 C:\laragon\www\kanban\app\Core\WebRouter.php(111): App\Controllers\Web\BoardController->show('cdg-groupe-a')
+#6 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/boards/cdg-gro...', Array)
+#7 {main}
+

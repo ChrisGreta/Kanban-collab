@@ -1,0 +1,125 @@
+[2026-12-10 21:29:30] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(107): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+
+[2026-12-10 22:45:19] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.user_id' in 'WHERE' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(96): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberNotificationApiController.php(16): App\Models\MemberNotification::membersForUser()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\MemberNotificationApiController->index()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#6 {main}
+
+[2026-12-10 22:45:19] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.user_id' in 'WHERE' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(96): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberNotificationApiController.php(27): App\Models\MemberNotification::membersForUser()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\MemberNotificationApiController->unreadCount()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#6 {main}
+
+[2026-12-10 22:45:25] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.user_id' in 'WHERE' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(96): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberNotificationApiController.php(16): App\Models\MemberNotification::membersForUser()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\MemberNotificationApiController->index()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#6 {main}
+
+[2026-12-10 22:45:25] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.user_id' in 'WHERE' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(96): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberNotificationApiController.php(27): App\Models\MemberNotification::membersForUser()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\MemberNotificationApiController->unreadCount()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#6 {main}
+
+[2026-12-10 22:45:29] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.user_id' in 'WHERE' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(96): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberNotificationApiController.php(16): App\Models\MemberNotification::membersForUser()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\MemberNotificationApiController->index()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#6 {main}
+
+[2026-12-10 22:45:29] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.user_id' in 'WHERE' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(96): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberNotificationApiController.php(27): App\Models\MemberNotification::membersForUser()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\MemberNotificationApiController->unreadCount()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#6 {main}
+
+[2026-12-10 22:45:31] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.user_id' in 'WHERE' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(96): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberNotificationApiController.php(16): App\Models\MemberNotification::membersForUser()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\MemberNotificationApiController->index()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#6 {main}
+
+[2026-12-10 22:45:31] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.user_id' in 'WHERE' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(96): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberNotificationApiController.php(27): App\Models\MemberNotification::membersForUser()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\MemberNotificationApiController->unreadCount()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#6 {main}
+
+[2026-12-10 23:40:02] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(107): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+
+[2026-12-10 23:40:04] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'u.avatar_path' in 'SELECT' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Activity.php(111): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/DashboardController.php(33): App\Models\Activity::recentFor()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\DashboardController->index()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#6 {main}
+
+[2026-12-10 23:40:09] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'u.avatar_path' in 'SELECT' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Card.php(202): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Card.php(82): App\Models\Card::assigneesOf()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/Card.php(30): App\Models\Card::hydrate()
+#5 [internal function]: App\Models\Card::App\Models\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Models/Card.php(30): array_map()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(145): App\Models\Card::listForBoard()
+#8 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(65): App\Models\Board::fullView()
+#9 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\BoardController->show()
+#10 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#11 {main}
+
+[2026-12-10 23:42:30] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'avatar_path' in 'SET' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(109): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(58): App\Core\Database::update()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(177): App\Models\Model::modify()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/SettingsController.php(50): App\Models\User::modify()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\SettingsController->index()
+#6 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#7 {main}
+
+[2026-12-10 23:43:28] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(107): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+
+[2026-12-10 23:46:10] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(107): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+

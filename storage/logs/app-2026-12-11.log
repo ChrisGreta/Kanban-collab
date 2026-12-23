@@ -1,0 +1,142 @@
+[2026-12-11 13:00:34] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(110): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+
+[2026-12-11 13:22:12] App\Core\HttpException: Tableau introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(56): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(114): App\Controllers\Web\BoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-12-11 14:15:47] App\Core\HttpException: Carte introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(55): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(364): App\Controllers\Api\BaseApiController->requireCardAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\CardApiController->storeChecklistItem()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-11 14:15:52] App\Core\HttpException: Carte introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(55): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(364): App\Controllers\Api\BaseApiController->requireCardAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\CardApiController->storeChecklistItem()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-11 14:15:57] App\Core\HttpException: Carte introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(55): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(364): App\Controllers\Api\BaseApiController->requireCardAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\CardApiController->storeChecklistItem()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-11 14:16:31] App\Core\HttpException: Carte introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(55): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(114): App\Controllers\Api\BaseApiController->requireCardAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\CardApiController->update()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-11 14:16:37] App\Core\HttpException: Carte introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(55): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(364): App\Controllers\Api\BaseApiController->requireCardAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\CardApiController->storeChecklistItem()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-11 14:16:38] App\Core\HttpException: Carte introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(55): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(364): App\Controllers\Api\BaseApiController->requireCardAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\CardApiController->storeChecklistItem()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-11 14:16:38] App\Core\HttpException: Carte introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(55): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(364): App\Controllers\Api\BaseApiController->requireCardAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\CardApiController->storeChecklistItem()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-11 14:16:46] App\Core\HttpException: Carte introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(55): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(100): App\Controllers\Api\BaseApiController->requireCardAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\CardApiController->show()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-11 14:16:47] App\Core\HttpException: Carte introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(55): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(100): App\Controllers\Api\BaseApiController->requireCardAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\CardApiController->show()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-11 14:16:47] App\Core\HttpException: Carte introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(55): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(100): App\Controllers\Api\BaseApiController->requireCardAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(84): App\Controllers\Api\CardApiController->show()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-11 16:28:36] App\Core\HttpException: Vous n'avez pas accès à ce tableau. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:34
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(115): App\Core\HttpException::forbidden()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(139): App\Models\Board::requireAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(65): App\Models\Board::fullView()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(114): App\Controllers\Web\BoardController->show()
+#4 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#5 {main}
+
+[2026-12-11 16:28:49] App\Core\HttpException: Vous n'avez pas accès à ce tableau. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:34
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(115): App\Core\HttpException::forbidden()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(139): App\Models\Board::requireAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(65): App\Models\Board::fullView()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(114): App\Controllers\Web\BoardController->show()
+#4 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#5 {main}
+
+[2026-12-11 16:28:59] App\Core\HttpException: Vous n'avez pas accès à ce tableau. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:34
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(115): App\Core\HttpException::forbidden()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(139): App\Models\Board::requireAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(65): App\Models\Board::fullView()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(114): App\Controllers\Web\BoardController->show()
+#4 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#5 {main}
+
+[2026-12-11 16:29:31] App\Core\HttpException: Vous n'avez pas accès à ce tableau. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:34
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(115): App\Core\HttpException::forbidden()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(139): App\Models\Board::requireAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(65): App\Models\Board::fullView()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(114): App\Controllers\Web\BoardController->show()
+#4 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#5 {main}
+
+[2026-12-11 16:29:46] App\Core\HttpException: Vous n'avez pas accès à ce tableau. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:34
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(115): App\Core\HttpException::forbidden()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(139): App\Models\Board::requireAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(65): App\Models\Board::fullView()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(114): App\Controllers\Web\BoardController->show()
+#4 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#5 {main}
+
+[2026-12-11 16:30:06] App\Core\HttpException: Tableau introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(56): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(114): App\Controllers\Web\BoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-12-11 16:31:07] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(110): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+
+[2026-12-11 16:31:17] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(110): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+
+[2026-12-11 17:23:50] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(110): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+

@@ -1,0 +1,52 @@
+[2026-12-07 09:30:00] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(107): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+
+[2026-12-07 10:30:52] App\Core\HttpException: Données invalides. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:44
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/LabelApiController.php(32): App\Core\HttpException::unprocessable()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(82): App\Controllers\Api\LabelApiController->store()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#3 {main}
+
+[2026-12-07 11:04:27] App\Core\HttpException: Vous n'avez pas accès à ce tableau. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:34
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(115): App\Core\HttpException::forbidden()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(139): App\Models\Board::requireAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(65): App\Models\Board::fullView()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\BoardController->show()
+#4 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#5 {main}
+
+[2026-12-07 11:51:53] App\Core\HttpException: Données invalides. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:44
+#0 /home/ruki5964/codes_ia_app/kanban/app/Support/Validator.php(222): App\Core\HttpException::unprocessable()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/CardApiController.php(128): App\Support\Validator->validateOrFail()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(82): App\Controllers\Api\CardApiController->update()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-07 12:24:45] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(107): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+
+[2026-12-07 23:44:22] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(107): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+
+[2026-12-07 23:59:18] PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'ruki5964_kanban.member_notifications' doesn't exist in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(42): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(77): App\Models\MemberNotification::listForMember()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#6 {main}
+
+[2026-12-07 23:59:18] App\Core\HttpException: Vous devez être connecté. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:39
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(62): App\Core\HttpException::unauthorized()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(20): App\Models\User::requireLogin()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(81): App\Controllers\Api\BaseApiController->__construct()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+

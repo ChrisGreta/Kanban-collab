@@ -1,0 +1,13 @@
+Options -Indexes
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    <FilesMatch "\.(?!(jpe?g|png|gif|webp)$)[^.]+$">
+        Header set Content-Disposition "attachment"
+    </FilesMatch>
+</IfModule>

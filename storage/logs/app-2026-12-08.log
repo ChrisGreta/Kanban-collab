@@ -1,0 +1,381 @@
+[2026-12-08 00:09:07] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(20): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:09:07] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(53): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:14:06] App\Core\HttpException: Le chemin de l’adresse publique doit correspondre à app.base_url. in /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberApiController.php:178
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberApiController.php(135): App\Controllers\Api\MemberApiController->publicBaseUrl()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(82): App\Controllers\Api\MemberApiController->showViewLink()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#3 {main}
+
+[2026-12-08 00:14:16] App\Core\HttpException: Le chemin de l’adresse publique doit correspondre à app.base_url. in /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberApiController.php:178
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/MemberApiController.php(135): App\Controllers\Api\MemberApiController->publicBaseUrl()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(82): App\Controllers\Api\MemberApiController->showViewLink()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#3 {main}
+
+[2026-12-08 00:15:52] PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'ruki5964_kanban.member_notifications' doesn't exist in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(42): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(77): App\Models\MemberNotification::listForMember()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#6 {main}
+
+[2026-12-08 00:16:00] PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'ruki5964_kanban.member_notifications' doesn't exist in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(42): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(77): App\Models\MemberNotification::listForMember()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#6 {main}
+
+[2026-12-08 00:16:01] App\Core\HttpException: Vous devez être connecté. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:39
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(62): App\Core\HttpException::unauthorized()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(20): App\Models\User::requireLogin()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(81): App\Controllers\Api\BaseApiController->__construct()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-08 00:16:06] PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'ruki5964_kanban.member_notifications' doesn't exist in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(42): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(77): App\Models\MemberNotification::listForMember()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#6 {main}
+
+[2026-12-08 00:16:06] App\Core\HttpException: Vous devez être connecté. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:39
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(62): App\Core\HttpException::unauthorized()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(20): App\Models\User::requireLogin()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(81): App\Controllers\Api\BaseApiController->__construct()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-08 00:25:32] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(20): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:25:32] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(53): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:25:33] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(20): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:25:33] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(53): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:25:33] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(20): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:25:33] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(53): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:25:34] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(20): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:25:34] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(53): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:25:35] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(20): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:25:35] RuntimeException: Connexion MySQL impossible : SQLSTATE[HY000] [1045] Access denied for user 'kanban'@'localhost' (using password: YES) in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:41
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(49): App\Core\Database::connect()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): App\Core\Database::pdo()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(69): App\Core\Database::run()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(30): App\Core\Database::fetch()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(44): App\Models\Model::find()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/App.php(25): App\Models\User::current()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(53): App\Core\App::boot()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#8 {main}
+
+[2026-12-08 00:26:22] PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'ruki5964_kanban.member_notifications' doesn't exist in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(75): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/MemberNotification.php(42): App\Core\Database::fetchAll()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(77): App\Models\MemberNotification::listForMember()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#5 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#6 {main}
+
+[2026-12-08 00:26:22] App\Core\HttpException: Vous devez être connecté. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:39
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(62): App\Core\HttpException::unauthorized()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/BaseApiController.php(20): App\Models\User::requireLogin()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(81): App\Controllers\Api\BaseApiController->__construct()
+#3 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#4 {main}
+
+[2026-12-08 01:09:37] App\Core\HttpException: Ce lien de consultation est invalide ou a été révoqué. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(35): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-12-08 01:09:38] App\Core\HttpException: Ce lien de consultation est invalide ou a été révoqué. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(35): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-12-08 01:10:06] App\Core\HttpException: Ce lien de consultation est invalide ou a été révoqué. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(35): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-12-08 01:10:06] App\Core\HttpException: Ce lien de consultation est invalide ou a été révoqué. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(35): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-12-08 01:10:44] App\Core\HttpException: Ce lien de consultation est invalide ou a été révoqué. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(35): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-12-08 01:10:45] App\Core\HttpException: Ce lien de consultation est invalide ou a été révoqué. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(35): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-12-08 01:10:45] App\Core\HttpException: Ce lien de consultation est invalide ou a été révoqué. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(35): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-12-08 01:10:45] App\Core\HttpException: Ce lien de consultation est invalide ou a été révoqué. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(35): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-12-08 01:11:19] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+
+[2026-12-08 01:11:27] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+
+[2026-12-08 01:11:28] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+
+[2026-12-08 01:11:28] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+
+[2026-12-08 01:11:47] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+
+[2026-12-08 01:11:47] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+
+[2026-12-08 01:11:48] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+
+[2026-12-08 01:11:48] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+
+[2026-12-08 01:11:48] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+
+[2026-12-08 01:11:48] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+
+[2026-12-08 01:15:50] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'member_author_id' in 'INSERT INTO' in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:62
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(62): PDO->prepare()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(209): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(73): App\Controllers\Web\ReadOnlyBoardController->applyAction()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(156): App\Controllers\Web\ReadOnlyBoardController->App\Controllers\Web\{closure}()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/ReadOnlyBoardController.php(68): App\Core\Database::transaction()
+#7 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\ReadOnlyBoardController->show()
+#8 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#9 {main}
+

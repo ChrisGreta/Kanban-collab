@@ -1,0 +1,11 @@
+# Les ressources statiques sont servies directement, sans réécriture.
+<IfModule mod_rewrite.c>
+    RewriteEngine Off
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=2592000"
+    <FilesMatch "\.(js|css|webmanifest)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

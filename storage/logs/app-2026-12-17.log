@@ -1,0 +1,5 @@
+[2026-12-17 18:12:30] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(110): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+

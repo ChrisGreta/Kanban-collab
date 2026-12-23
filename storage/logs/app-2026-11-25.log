@@ -1,0 +1,13 @@
+[2026-11-25 00:05:31] App\Core\HttpException: Vous n'avez pas accès à ce tableau. in C:\laragon\www\kanban\app\Core\HttpException.php:34
+#0 C:\laragon\www\kanban\app\Models\Board.php(115): App\Core\HttpException::forbidden('Vous n'avez pas...')
+#1 C:\laragon\www\kanban\app\Models\Board.php(139): App\Models\Board::requireAccess(12, Array)
+#2 C:\laragon\www\kanban\app\Controllers\Web\BoardController.php(65): App\Models\Board::fullView(12, Array)
+#3 C:\laragon\www\kanban\app\Core\WebRouter.php(111): App\Controllers\Web\BoardController->show('coll-ege-3a-gro...')
+#4 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/boards/coll-eg...', Array)
+#5 {main}
+
+[2026-11-25 23:49:32] App\Core\HttpException: Page introuvable. in C:\laragon\www\kanban\app\Core\HttpException.php:29
+#0 C:\laragon\www\kanban\app\Core\WebRouter.php(107): App\Core\HttpException::notFound('Page introuvabl...')
+#1 C:\laragon\www\kanban\index.php(89): App\Core\WebRouter::dispatch('/kanban', Array)
+#2 {main}
+

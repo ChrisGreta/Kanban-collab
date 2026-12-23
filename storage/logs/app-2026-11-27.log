@@ -1,0 +1,30 @@
+[2026-11-27 10:05:23] App\Core\HttpException: Page introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(107): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#2 {main}
+
+[2026-11-27 11:46:45] PDOException: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'email' cannot be null in /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php:63
+#0 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(63): PDOStatement->execute()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/Database.php(94): App\Core\Database::run()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Models/Model.php(53): App\Core\Database::insert()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(158): App\Models\Model::create()
+#4 /home/ruki5964/codes_ia_app/kanban/app/Models/User.php(185): App\Models\User::create()
+#5 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Api/AuthApiController.php(86): App\Models\User::createUser()
+#6 /home/ruki5964/codes_ia_app/kanban/app/Core/ApiRouter.php(82): App\Controllers\Api\AuthApiController->register()
+#7 /home/ruki5964/codes_ia_app/kanban/index.php(87): App\Core\ApiRouter::dispatch()
+#8 {main}
+
+[2026-11-27 12:15:06] App\Core\HttpException: Tableau introuvable. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:29
+#0 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(56): App\Core\HttpException::notFound()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\BoardController->show()
+#2 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#3 {main}
+
+[2026-11-27 12:23:57] App\Core\HttpException: Vous n'avez pas accès à ce tableau. in /home/ruki5964/codes_ia_app/kanban/app/Core/HttpException.php:34
+#0 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(115): App\Core\HttpException::forbidden()
+#1 /home/ruki5964/codes_ia_app/kanban/app/Models/Board.php(139): App\Models\Board::requireAccess()
+#2 /home/ruki5964/codes_ia_app/kanban/app/Controllers/Web/BoardController.php(65): App\Models\Board::fullView()
+#3 /home/ruki5964/codes_ia_app/kanban/app/Core/WebRouter.php(111): App\Controllers\Web\BoardController->show()
+#4 /home/ruki5964/codes_ia_app/kanban/index.php(89): App\Core\WebRouter::dispatch()
+#5 {main}
+
