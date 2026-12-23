@@ -70,6 +70,11 @@
                 <option value="nodate">Sans échéance</option>
             </select>
             <input type="search" data-filter="q" placeholder="Filtrer les cartes…" aria-label="Filtrer par texte">
+            <button class="btn btn--ghost btn--sm label-density-toggle" type="button"
+                    data-label-density-toggle aria-pressed="false"
+                    title="Réduire les étiquettes">
+                <span aria-hidden="true">▰▰</span> Étiquettes compactes
+            </button>
         </div>
 
     </div>
@@ -115,6 +120,23 @@
             <span class="card__assignees" data-card-assignees></span>
         </footer>
     </article>
+</template>
+
+<template id="tpl-column">
+    <section class="column" data-column-id="" data-position="" style="--column: #64748b">
+        <header class="column__head"<?= empty($isJunior) ? ' draggable="true" data-column-handle' : '' ?>>
+            <span class="column__grip" data-restricted aria-hidden="true">⠿</span>
+            <h2 class="column__title" data-column-title></h2>
+            <span class="column__count" data-column-count>0</span>
+            <button class="iconbtn iconbtn--sm" type="button" data-restricted data-action="column-menu" aria-label="Options de la colonne">⋯</button>
+        </header>
+        <div class="column__body" data-dropzone>
+            <p class="column__empty" data-column-empty>Déposez une carte ici</p>
+        </div>
+        <footer class="column__foot">
+            <button class="column__add" type="button" data-action="new-card" data-column="">+ Ajouter une carte</button>
+        </footer>
+    </section>
 </template>
 
 <dialog class="modal" id="modal-card" aria-labelledby="modal-card-title">

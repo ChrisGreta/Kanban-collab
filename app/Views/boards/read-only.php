@@ -64,6 +64,11 @@
                 <option value="month">Ce mois</option><option value="nodate">Sans échéance</option>
             </select>
             <input type="search" data-filter="q" placeholder="Filtrer les cartes…" aria-label="Filtrer par texte">
+            <button class="btn btn--ghost btn--sm label-density-toggle" type="button"
+                    data-label-density-toggle aria-pressed="false"
+                    title="Réduire les étiquettes">
+                <span aria-hidden="true">▰▰</span> Étiquettes compactes
+            </button>
         </div>
     </div>
     <form method="post" id="member-move-form">
@@ -109,5 +114,6 @@
 ]) ?></script>
 <script src="<?= asset('js/member-help.js') ?>" defer></script>
 <script type="module" src="<?= asset('js/member-editor.js') ?>"></script>
+<?= \App\Core\View::partial('_footer') ?>
 </body>
 </html>

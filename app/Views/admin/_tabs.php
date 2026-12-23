@@ -8,4 +8,5 @@
     <a class="tabs__tab<?= ($tab ?? '') === 'boards' ? ' is-active' : '' ?>" href="<?= url('/admin/boards') ?>">Tableaux</a>
     <a class="tabs__tab<?= ($tab ?? '') === 'users' ? ' is-active' : '' ?>" href="<?= url('/admin/users') ?>">Utilisateurs</a>
     <a class="tabs__tab<?= ($tab ?? '') === 'maintenance' ? ' is-active' : '' ?>" href="<?= url('/admin/maintenance') ?>">Maintenance</a>
+    <a class="tabs__tab<?= ($tab ?? '') === 'deploy' ? ' is-active' : '' ?>" href="<?= url('/admin/deploy') ?>">Déploiement</a>
 </nav>

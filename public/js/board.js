@@ -15,6 +15,7 @@ import { store } from './core/store.js';
 import { initRichEditor } from './core/rich-editor.js';
 import { initEmojiPicker } from './core/emoji-picker.js';
 import { initCardTabs } from './core/card-tabs.js';
+import { initLabelDensity } from './core/label-density.js';
 
 function avatarContent(url, fallback) {
     return url
@@ -49,6 +50,7 @@ export default function initBoard(config) {
     bindCardEvents(canvas);
     bindModalEvents();
     initCardTabs();
+    initLabelDensity();
     initEmojiPicker(document.getElementById('modal-card'), (value) => {
         setModalEmoji(value);
         saveCard();
@@ -114,13 +116,14 @@ function renderColumns() {
 
         const zone = node.querySelector('[data-dropzone]');
         const cards = visibleCards(column);
+        const total = (column.cards || []).length;
         zone.querySelectorAll('.card').forEach((card) => card.remove());
         cards.forEach((card) => zone.appendChild(renderCard(card, tpl)));
 
         const empty = zone.querySelector('[data-column-empty]');
         if (empty) empty.hidden = cards.length > 0;
 
-        updateColumnCount(node, cards.length, column.wip_limit);
+        updateColumnCount(node, cards.length, total, column.wip_limit);
     });
 }
 
@@ -165,7 +168,7 @@ function renderCard(card, template) {
 
     const labelsBox = node.querySelector('[data-card-labels]');
     labelsBox.innerHTML = (card.labels || [])
-        .map((l) => `<span class="chip" style="--chip:${escapeAttr(l.color)}">${escapeHtml(l.name)}</span>`)
+        .map((l) => `<span class="chip" style="--chip:${escapeAttr(l.color)}" title="${escapeAttr(l.name)}">${escapeHtml(l.name)}</span>`)
         .join('');
 
     const due = node.querySelector('[data-card-due]');
@@ -205,11 +208,20 @@ function renderCard(card, template) {
     return node;
 }
 
-function updateColumnCount(node, count, limit) {
+function updateColumnCount(node, visibleCount, totalCount, limit) {
     const badge = node.querySelector('[data-column-count]');
     if (!badge) return;
-    badge.textContent = String(count);
-    badge.classList.toggle('is-over-limit', Boolean(limit) && count > Number(limit));
+    const filtered = visibleCount !== totalCount;
+    const wipLimit = Number(limit) || 0;
+    badge.textContent = filtered ? `${visibleCount}/${totalCount}` : String(totalCount);
+    badge.classList.toggle('is-over-limit', wipLimit > 0 && totalCount > wipLimit);
+    badge.setAttribute(
+        'aria-label',
+        wipLimit
+            ? `${visibleCount} carte(s) affichée(s) sur ${totalCount}, limite de ${wipLimit}`
+            : `${visibleCount} carte(s) affichée(s) sur ${totalCount}`,
+    );
+    badge.title = filtered ? `${visibleCount} affichée(s) sur ${totalCount}` : `${totalCount} carte(s)`;
 }
 
 // ---------------------------------------------------------------------
@@ -325,6 +337,7 @@ function bindDragEvents(canvas) {
             ctx.columns.forEach((column) => updateColumnCount(
                 canvas.querySelector(`.column[data-column-id="${column.id}"]`),
                 visibleCards(column).length,
+                (column.cards || []).length,
                 column.wip_limit,
             ));
         } catch (error) {
@@ -379,6 +392,7 @@ function bindCardEvents() {
 }
 
 function fillSelects() {
+    fillFilterSelects();
     const picker = document.querySelector('[data-card-assignee-select]');
     if (!picker) return;
     const options = picker.querySelector('[data-assignee-options]');
@@ -390,6 +404,24 @@ function fillSelects() {
             <span class="assignee-option__check" aria-hidden="true">✓</span>
         </button>`).join('') || '<p class="hint">Aucun membre.</p>';
     renderAssigneeSelection(picker);
+}
+
+function fillFilterSelects() {
+    const definitions = [
+        ['member', 'Tous les membres', ctx.members, (item) => item.name],
+        ['label', 'Toutes les étiquettes', ctx.labels, (item) => item.name],
+    ];
+
+    definitions.forEach(([key, placeholder, items, label]) => {
+        const select = document.querySelector(`[data-filter="${key}"]`);
+        if (!select) return;
+        const selected = select.value || ctx.filters[key] || '';
+        select.innerHTML = `<option value="">${escapeHtml(placeholder)}</option>` + items.map((item) =>
+            `<option value="${Number(item.id)}">${escapeHtml(label(item))}</option>`
+        ).join('');
+        select.value = items.some((item) => String(item.id) === String(selected)) ? selected : '';
+        ctx.filters[key] = select.value;
+    });
 }
 
 async function openCardModal(cardId) {
@@ -965,7 +997,8 @@ function openColumnModal(column) {
 /** Ajoute le DOM d'une nouvelle colonne sans recharger la page. */
 function appendColumnNode(column) {
     const canvas = document.querySelector('[data-board-canvas]');
-    const clone = canvas.querySelector('.column')?.cloneNode(true);
+    const clone = document.getElementById('tpl-column')?.content.firstElementChild.cloneNode(true)
+        || canvas.querySelector('.column')?.cloneNode(true);
     if (!clone) return;
     clone.dataset.columnId = String(column.id);
     clone.style.setProperty('--column', column.color || '#64748b');
@@ -1120,6 +1153,7 @@ function openLabelsModal() {
             form.reset();
             form.querySelector('input[name="color"]').value = '#2563eb';
             renderLabels();
+            fillFilterSelects();
             toast.success('Étiquette créée.');
         } catch (error) {
             if (error.details?.name) return toast.error(error.details.name);
@@ -1147,8 +1181,13 @@ function renderLabels() {
         try {
             const updated = await api.put(`/labels/${id}`, { color: input.value });
             const label = ctx.labels.find((l) => Number(l.id) === id);
-            Object.assign(label, updated);
+            if (label) Object.assign(label, updated);
+            ctx.cards.forEach((card) => {
+                const cardLabel = (card.labels || []).find((item) => Number(item.id) === id);
+                if (cardLabel) Object.assign(cardLabel, updated);
+            });
             renderLabels();
+            renderColumns();
         } catch (error) {
             toast.error(error.message);
         }
@@ -1162,7 +1201,12 @@ function renderLabels() {
         try {
             await api.remove(`/labels/${id}`);
             ctx.labels = ctx.labels.filter((l) => Number(l.id) !== id);
+            ctx.cards.forEach((card) => {
+                card.labels = (card.labels || []).filter((label) => Number(label.id) !== id);
+            });
             renderLabels();
+            fillFilterSelects();
+            renderColumns();
         } catch (error) {
             toast.error(error.message);
         }

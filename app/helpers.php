@@ -33,7 +33,7 @@ if (!function_exists('asset')) {
         $path = ltrim($path, '/');
         $file = PUBLIC_PATH . '/' . $path;
         $version = is_file($file) ? (string) filemtime($file) : '1';
-        return url('/public/' . $path) . '?v=' . $version;
+        return url('/public/' . $path) . '?v=' . $version . '-' . rawurlencode(\App\Support\Deployment::token());
     }
 }
 

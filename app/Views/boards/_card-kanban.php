@@ -11,7 +11,7 @@
     <?php if ($card['labels'] !== []): ?>
         <div class="card__labels">
             <?php foreach ($card['labels'] as $label): ?>
-                <span class="chip" style="--chip: <?= e($label['color']) ?>"><?= e($label['name']) ?></span>
+                <span class="chip" style="--chip: <?= e($label['color']) ?>" title="<?= e($label['name']) ?>"><?= e($label['name']) ?></span>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>

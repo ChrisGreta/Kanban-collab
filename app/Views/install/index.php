@@ -128,5 +128,6 @@ $steps = [1 => 'Environnement', 2 => 'Base de données', 3 => 'Administrateur'];
         </section>
     <?php endif; ?>
 </main>
+<?= \App\Core\View::partial('_footer') ?>
 </body>
 </html>

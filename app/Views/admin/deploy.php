@@ -1,0 +1,47 @@
+<?php /** Déploiement, invalidation du cache et documentation. */ ?>
+<?= \App\Core\View::partial('admin/_tabs', ['tab' => 'deploy']) ?>
+<section class="panel">
+    <header class="panel__head">
+        <h2>Déploiement de l’application</h2>
+        <p class="panel__sub">Version <?= e($appVersion) ?> · jeton actuel <?= e($deploymentToken) ?></p>
+    </header>
+    <p>Après avoir déposé une nouvelle version des fichiers sur le serveur, forcez le renouvellement des ressources CSS, JavaScript et PWA.</p>
+    <p class="hint">Cette action n’écrase ni le code, ni la base de données, ni <code>config/config.php</code>. Elle provoque le rechargement des fichiers statiques lors des prochaines visites.</p>
+    <form method="post" action="<?= url('/admin/deploy/refresh') ?>">
+        <?= csrf_field() ?>
+        <button class="btn btn--primary" type="submit">Forcer la mise à jour</button>
+    </form>
+</section>
+
+<section class="panel">
+    <header class="panel__head">
+        <h2>Journal de déploiement</h2>
+        <p class="panel__sub">
+            <?= $deployLogUpdatedAt ? 'Dernière écriture le ' . e($deployLogUpdatedAt) : 'Aucun journal disponible' ?>
+        </p>
+    </header>
+    <?php if ($deployLog === ''): ?>
+        <p class="placeholder-note">Le fichier <code>kanban-deploy.log</code> n’existe pas encore ou est vide.</p>
+    <?php else: ?>
+        <details class="readme-viewer" open>
+            <summary>Afficher / masquer le journal</summary>
+            <pre class="deploy-log"><?= e($deployLog) ?></pre>
+        </details>
+        <p class="hint">Affichage limité à la fin du journal (500 Ko maximum). Les archives sont conservées 30 jours par la tâche de rotation.</p>
+    <?php endif; ?>
+</section>
+
+<section class="panel">
+    <header class="panel__head">
+        <h2>README du projet</h2>
+        <p class="panel__sub">Documentation livrée avec la version installée.</p>
+    </header>
+    <?php if ($readme === ''): ?>
+        <p class="placeholder-note">Le fichier README.md est introuvable.</p>
+    <?php else: ?>
+        <details class="readme-viewer" open>
+            <summary>Afficher / masquer le README</summary>
+            <pre><?= e($readme) ?></pre>
+        </details>
+    <?php endif; ?>
+</section>

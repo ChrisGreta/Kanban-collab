@@ -24,3 +24,4 @@
         <button class="btn btn--primary btn--block" type="submit">Créer le compte</button>
     </form>
 </section>
+<?= \App\Core\View::partial('_footer') ?>

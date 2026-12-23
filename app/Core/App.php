@@ -33,6 +33,8 @@ final class App
         View::share('flashes', Session::takeFlashes());
         View::share('features', $config['features'] ?? []);
         View::share('dueSoonDays', Card::SOON_DAYS);
+        View::share('appVersion', \App\Support\Deployment::version());
+        View::share('deploymentToken', \App\Support\Deployment::token());
     }
 
     /** L'application est installée si la table users existe et contient un compte. */

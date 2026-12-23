@@ -56,7 +56,7 @@
             </li>
         </ul>
 
-        <p class="auth__foot"><?= date('Y') ?> · <?= e($appName ?? 'Kanban Collaboratif') ?></p>
+        <p class="auth__foot"><?= date('Y') ?> · <?= e($appName ?? 'Kanban Collaboratif') ?> · Version <?= e(\App\Support\Deployment::version()) ?></p>
     </aside>
 
     <!-- Formulaire -->

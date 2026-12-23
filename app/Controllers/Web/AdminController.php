@@ -11,6 +11,7 @@ use App\Core\Request;
 use App\Models\Board;
 use App\Models\Folder;
 use App\Models\User;
+use App\Support\Deployment;
 
 /** Administration : dossiers, tableaux, utilisateurs, maintenance. */
 final class AdminController extends BaseController
@@ -31,6 +32,61 @@ final class AdminController extends BaseController
     {
         $user = App::requireAdmin();
         $this->listUsers($user);
+    }
+
+    public function deploy(string $sub = ''): never
+    {
+        App::requireAdmin();
+
+        if ($sub === 'refresh') {
+            if (Request::method() !== 'POST') {
+                throw new \App\Core\HttpException(405, 'Méthode non autorisée.');
+            }
+            $this->verifyCsrf();
+            try {
+                Deployment::bump();
+                $this->flash('success', 'Cache de déploiement renouvelé. Les nouvelles ressources seront téléchargées à la prochaine visite.');
+            } catch (\Throwable $exception) {
+                \App\Core\ErrorHandler::log($exception);
+                $this->flash('error', 'Impossible de forcer la mise à jour : ' . $exception->getMessage());
+            }
+            $this->redirect('/admin/deploy');
+        }
+
+        $readmeFile = BASE_PATH . '/README.md';
+        $deployLogFile = BASE_PATH . '/kanban-deploy.log';
+        $this->render('admin/deploy', [
+            'pageTitle' => 'Déploiement',
+            'activeNav' => 'admin',
+            'tab' => 'deploy',
+            'readme' => is_file($readmeFile) ? (string) file_get_contents($readmeFile) : '',
+            'deployLog' => self::readLogTail($deployLogFile),
+            'deployLogUpdatedAt' => is_file($deployLogFile) ? date('Y-m-d H:i:s', (int) filemtime($deployLogFile)) : null,
+        ]);
+    }
+
+    private static function readLogTail(string $file, int $maxBytes = 500 * 1024): string
+    {
+        if (!is_file($file) || !is_readable($file)) {
+            return '';
+        }
+        $size = filesize($file);
+        if ($size === false) {
+            return '';
+        }
+        $handle = fopen($file, 'rb');
+        if ($handle === false) {
+            return '';
+        }
+        try {
+            if ($size > $maxBytes) {
+                fseek($handle, -$maxBytes, SEEK_END);
+                fgets($handle);
+            }
+            return (string) stream_get_contents($handle);
+        } finally {
+            fclose($handle);
+        }
     }
 
     public function maintenance(string $sub = ''): never
@@ -154,7 +210,7 @@ final class AdminController extends BaseController
 
         // Copie de sécurité dans storage/backups si le dossier est accessible.
         $dir = STORAGE_PATH . '/backups';
-        if (is_dir($dir) || @mkdir($dir, 0o775, true)) {
+        if (is_dir($dir) || @mkdir($dir, 0775, true)) {
             @file_put_contents($dir . '/' . \App\Support\Str::exportName('sauvegarde', 'sql'), $sql);
         }
 

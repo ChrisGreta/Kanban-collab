@@ -4,7 +4,7 @@
  * en direct pour éviter d'afficher des cartes obsolètes.
  */
 
-const CACHE = 'kanban-static-v3';
+const CACHE = `kanban-static-${new URL(self.location.href).searchParams.get('v') || 'v3'}`;
 const ASSETS = [
     './css/app.css',
     './js/app.js',

@@ -8,7 +8,7 @@ export default function initPwa(config) {
         return;
     }
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register(`${config.baseUrl}public/service-worker.js`, { scope: config.baseUrl })
+        navigator.serviceWorker.register(`${config.baseUrl}public/service-worker.js?v=${encodeURIComponent(config.deploymentToken || 'initial')}`, { scope: config.baseUrl })
             .catch(() => { /* installation PWA indisponible : sans conséquence */ });
     });
 }

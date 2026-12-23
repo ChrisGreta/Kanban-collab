@@ -70,5 +70,6 @@
         <?php endif; ?>
     </section>
 </main>
+<?= \App\Core\View::partial('_footer') ?>
 </body>
 </html>

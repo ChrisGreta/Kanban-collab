@@ -39,6 +39,9 @@ sans Docker, installation par simple dépôt FTP.
 - **Thème clair / sombre**, responsive desktop / tablette / mobile, PWA installable.
 - **Navigation administrateur réductible** sur ordinateur, mémorisée dans le navigateur.
 - **Export CSV** compatible Excel FR et **sauvegarde / restauration SQL** intégrées.
+- **Déploiement administrateur** : consultation du README, invalidation des
+  ressources en cache après une mise à jour, journal cron des 30 derniers
+  jours, et version visible dans le pied de toutes les pages.
 
 Modules préparés mais désactivés par défaut : **pièces jointes** (table créée,
 upload non développé, mention « fonctionnalité à venir » dans l'interface),

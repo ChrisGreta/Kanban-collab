@@ -147,6 +147,7 @@ $showTour = !empty($currentUser) && empty($isJunior) && \App\Core\Session::get('
         <?= $viewContent ?>
     </main>
 </div>
+<?= \App\Core\View::partial('_footer') ?>
 
 <div class="toasts" data-toasts aria-live="polite" aria-atomic="false"></div>
 
@@ -181,6 +182,7 @@ $showTour = !empty($currentUser) && empty($isJunior) && \App\Core\Session::get('
         'locale'     => 'fr-FR',
         'dueSoonDays'=> 3,
         'showTour'   => $showTour,
+        'deploymentToken' => $deploymentToken,
     ]) ?>
 </script>
 

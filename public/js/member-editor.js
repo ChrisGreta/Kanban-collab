@@ -2,10 +2,12 @@ import { initRichEditor } from './core/rich-editor.js';
 import { initModals, openModal, closeModal } from './core/modal.js';
 import { initEmojiPicker } from './core/emoji-picker.js';
 import { initCardTabs } from './core/card-tabs.js';
+import { initLabelDensity } from './core/label-density.js';
 
 document.querySelectorAll('[data-rich-editor]').forEach(initRichEditor);
 initModals();
 initCardTabs();
+initLabelDensity();
 const requestedCard = document.getElementById(location.hash.slice(1));
 if (requestedCard?.matches('dialog[id^="member-card-"]')) openModal(requestedCard.id);
 document.addEventListener('click', (event) => {

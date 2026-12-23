@@ -43,5 +43,6 @@
         </div>
     </div>
 </main>
+<?= \App\Core\View::partial('_footer') ?>
 </body>
 </html>
