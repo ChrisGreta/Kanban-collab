@@ -81,12 +81,13 @@ final class ColumnApiController extends BaseApiController
         }
 
         $column = Column::find($columnId);
-        $cardIds = array_map(static fn(array $card): int => (int) $card['id'], Card::listForColumn($columnId));
-        // Les cartes de la colonne partent avec elle (ON DELETE CASCADE).
-        Column::remove($columnId);
-        foreach ($cardIds as $cardId) {
-            \App\Models\Attachment::purgeCard((string) $board['slug'], $cardId);
+        $cardCount = Column::allCardCount($columnId);
+        if ($cardCount > 0) {
+            throw HttpException::unprocessable(
+                "Cette colonne contient $cardCount carte(s). Déplacez-les ou supprimez-les avant de supprimer la colonne."
+            );
         }
+        Column::remove($columnId);
         $this->log((int) $board['id'], 'column.deleted', null, 'a supprimé la colonne « ' . ($column['title'] ?? '') . ' »');
 
         return ApiResult::noContent();

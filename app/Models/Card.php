@@ -11,12 +11,39 @@ final class Card extends Model
     protected static string $table = 'cards';
     protected static array $fillable = [
         'board_id', 'column_id', 'title', 'description', 'emoji', 'due_date', 'priority', 'completed_at',
-        'position', 'assigned_member_id', 'created_by', 'archived_at', 'created_at', 'updated_at',
+        'position', 'assigned_member_id', 'created_by', 'archived_at', 'created_at', 'updated_at', 'revision',
     ];
 
     /** Seuil d'alerte « échéance proche », en jours. */
     public const SOON_DAYS = 3;
     public const PRIORITIES = ['low' => 'Basse', 'medium' => 'Moyenne', 'high' => 'Urgente'];
+
+    public static function modify(int $id, array $data, ?int $expectedRevision = null): int
+    {
+        $updates = [];
+        $params = ['id' => $id];
+        foreach (self::filter($data) as $column => $value) {
+            if (!preg_match('/^[a-z_]+$/D', (string) $column)) {
+                throw new \InvalidArgumentException('Colonne de carte invalide.');
+            }
+            $updates[] = "`$column` = :v_$column";
+            $params["v_$column"] = $value;
+        }
+        $updates[] = '`revision` = `revision` + 1';
+        $where = '`id` = :id';
+        if ($expectedRevision !== null) {
+            $where .= ' AND `revision` = :revision';
+            $params['revision'] = $expectedRevision;
+        }
+        $changed = Database::run(
+            'UPDATE `' . self::tableName() . '` SET ' . implode(', ', $updates) . " WHERE $where",
+            $params
+        )->rowCount();
+        if ($expectedRevision !== null && $changed === 0 && self::find($id) !== null) {
+            throw \App\Core\HttpException(409, 'Cette carte a été modifiée par une autre personne. Rechargez-la avant d’enregistrer.');
+        }
+        return $changed;
+    }
 
     public static function listForBoard(int $boardId): array
     {
@@ -274,11 +301,9 @@ final class Card extends Model
         $sourceColumnId = (int) $card['column_id'];
 
         Database::transaction(function () use ($cardId, $sourceColumnId, $targetColumnId, $targetPosition): void {
-            Database::update(
-                self::tableName(),
-                ['column_id' => $targetColumnId, 'updated_at' => now()],
-                'id = :id',
-                ['id' => $cardId]
+            Database::run(
+                'UPDATE `' . self::tableName() . '` SET column_id = :column, updated_at = :updated, revision = revision + 1 WHERE id = :id',
+                ['column' => $targetColumnId, 'updated' => now(), 'id' => $cardId]
             );
 
             if ($sourceColumnId !== $targetColumnId) {
@@ -344,9 +369,10 @@ final class Card extends Model
         );
     }
 
-    public static function setLabels(int $cardId, array $labelIds): void
+    public static function setLabels(int $cardId, array $labelIds, ?int $expectedRevision = null): void
     {
-        Database::transaction(static function () use ($cardId, $labelIds): void {
+        Database::transaction(static function () use ($cardId, $labelIds, $expectedRevision): void {
+            self::modify($cardId, ['updated_at' => now()], $expectedRevision);
             Database::run('DELETE FROM `' . Database::table('card_labels') . '` WHERE card_id = :c', ['c' => $cardId]);
             foreach (array_unique(array_map('intval', $labelIds)) as $labelId) {
                 if ($labelId > 0) {

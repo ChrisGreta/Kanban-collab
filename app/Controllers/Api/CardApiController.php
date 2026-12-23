@@ -137,6 +137,9 @@ final class CardApiController extends BaseApiController
 
         $memberIds = $this->assigneesFromInput($input, (int) $board['id']);
         $emoji = array_key_exists('emoji', $input) ? \App\Support\Emoji::normalize($input['emoji']) : $before['emoji'];
+        $expectedRevision = isset($input['revision']) && is_numeric($input['revision'])
+            ? (int) $input['revision']
+            : null;
 
         $columnId = (int) $before['column_id'];
         if (!empty($data['column_id']) && (int) $data['column_id'] !== $columnId) {
@@ -150,7 +153,7 @@ final class CardApiController extends BaseApiController
         $wasCompleted = $before['completed_at'] !== null;
         $isCompleted = (bool) $data['completed'];
 
-        Database::transaction(static function () use ($cardId, $data, $columnId, $isCompleted, $before, $memberIds, $emoji): void {
+        Database::transaction(static function () use ($cardId, $data, $columnId, $isCompleted, $before, $memberIds, $emoji, $expectedRevision): void {
             $locked = Database::fetch('SELECT * FROM `' . Card::tableName() . '` WHERE id = :id FOR UPDATE', ['id' => $cardId]);
             if ($locked === null) {
                 throw HttpException::notFound('Carte introuvable.');
@@ -165,7 +168,7 @@ final class CardApiController extends BaseApiController
                 'column_id'    => $columnId,
                 'completed_at' => $isCompleted ? ($before['completed_at'] ?: now()) : null,
                 'updated_at'   => now(),
-            ]);
+            ], $expectedRevision);
             if ($memberIds !== null) {
                 Card::setAssignees($cardId, $memberIds);
             }
@@ -339,13 +342,17 @@ final class CardApiController extends BaseApiController
         $cardId = $this->id($id, 'Carte');
         $board = $this->requireCardAccess($cardId);
 
-        $data = Validator::make($this->input())->idList('label_ids', 'Les étiquettes')->validateOrFail();
+        $input = $this->input();
+        $data = Validator::make($input)->idList('label_ids', 'Les étiquettes')->validateOrFail();
 
         // Seules les étiquettes du tableau courant sont acceptées.
         $valid = array_map(static fn(array $l): int => (int) $l['id'], Label::listForBoard((int) $board['id']));
         $labelIds = array_values(array_filter($data['label_ids'], static fn(int $lid): bool => in_array($lid, $valid, true)));
 
-        Card::setLabels($cardId, $labelIds);
+        $expectedRevision = isset($input['revision']) && is_numeric($input['revision'])
+            ? (int) $input['revision']
+            : null;
+        Card::setLabels($cardId, $labelIds, $expectedRevision);
 
         $card = Card::find($cardId);
         $this->log((int) $board['id'], 'label.attached', $cardId,

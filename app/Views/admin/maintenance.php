@@ -41,9 +41,9 @@
         <?= csrf_field() ?>
         <label class="field">
             <span class="field__label">Restaurer une sauvegarde (.sql)</span>
-            <input type="file" name="backup" accept=".sql" required>
+            <input type="file" name="backup" accept=".sql,.sql.gz,application/gzip" required>
         </label>
-        <p class="warn">La restauration remplace les données existantes. Faites une sauvegarde avant.</p>
+        <p class="warn">La restauration remplace les données existantes. Faites une sauvegarde avant. Les sauvegardes automatiques compressées .sql.gz sont acceptées.</p>
         <button class="btn btn--danger" type="submit">Restaurer</button>
     </form>
 </section>

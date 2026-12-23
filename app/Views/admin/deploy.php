@@ -15,6 +15,29 @@
 
 <section class="panel">
     <header class="panel__head">
+        <h2>Sauvegardes automatiques récentes</h2>
+        <p class="panel__sub">MySQL, toutes les 15 minutes, conservation de 30 jours.</p>
+    </header>
+    <?php if ($backups === []): ?>
+        <p class="placeholder-note">Aucune sauvegarde automatique n’a encore été créée.</p>
+    <?php else: ?>
+        <table class="table">
+            <thead><tr><th>Fichier</th><th>Date</th><th>Taille</th></tr></thead>
+            <tbody>
+                <?php foreach ($backups as $backup): ?>
+                    <tr>
+                        <td><a href="<?= url('/admin/deploy/download/' . rawurlencode($backup['name'])) ?>"><?= e($backup['name']) ?></a></td>
+                        <td><?= e($backup['modified']) ?></td>
+                        <td><?= number_format($backup['size'] / 1048576, 1, ',', ' ') ?> Mo</td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</section>
+
+<section class="panel">
+    <header class="panel__head">
         <h2>Journal de déploiement</h2>
         <p class="panel__sub">
             <?= $deployLogUpdatedAt ? 'Dernière écriture le ' . e($deployLogUpdatedAt) : 'Aucun journal disponible' ?>

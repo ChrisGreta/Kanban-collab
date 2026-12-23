@@ -202,6 +202,7 @@ CREATE TABLE IF NOT EXISTS `cards` (
     `archived_at`        DATETIME     DEFAULT NULL,
     `created_at`         DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at`         DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    `revision`           BIGINT UNSIGNED NOT NULL DEFAULT 1,
     PRIMARY KEY (`id`),
     KEY `idx_cards_column` (`column_id`, `position`),
     KEY `idx_cards_board` (`board_id`, `archived_at`),

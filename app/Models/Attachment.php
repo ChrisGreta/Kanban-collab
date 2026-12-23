@@ -24,13 +24,20 @@ final class Attachment extends Model
 
     private const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 
-    /** Extensions autorisées (Word, Excel, PDF, images, ZIP) et types MIME détectés acceptés. */
+    /** Extensions autorisées et types MIME détectés acceptés. */
+    private const OFFICE_MIMES = ['application/zip', 'application/octet-stream'];
     private const ALLOWED = [
         'pdf'  => ['application/pdf'],
         'doc'  => ['application/msword', 'application/x-ole-storage', 'application/CDFV2', 'application/octet-stream'],
-        'docx' => ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/zip', 'application/octet-stream'],
+        'docx' => [...self::OFFICE_MIMES, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+        'dotx' => [...self::OFFICE_MIMES, 'application/vnd.openxmlformats-officedocument.wordprocessingml.template'],
+        'odt'  => ['application/vnd.oasis.opendocument.text', 'application/zip', 'application/octet-stream'],
         'xls'  => ['application/vnd.ms-excel', 'application/x-ole-storage', 'application/CDFV2', 'application/octet-stream'],
-        'xlsx' => ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/zip', 'application/octet-stream'],
+        'xlsx' => [...self::OFFICE_MIMES, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+        'xltx' => [...self::OFFICE_MIMES, 'application/vnd.openxmlformats-officedocument.spreadsheetml.template'],
+        'ods'  => ['application/vnd.oasis.opendocument.spreadsheet', 'application/zip', 'application/octet-stream'],
+        'pptx' => [...self::OFFICE_MIMES, 'application/vnd.openxmlformats-officedocument.presentationml.presentation'],
+        'odp'  => ['application/vnd.oasis.opendocument.presentation', 'application/zip', 'application/octet-stream'],
         'zip'  => ['application/zip', 'application/x-zip-compressed', 'application/octet-stream'],
         'jpg'  => ['image/jpeg'],
         'jpeg' => ['image/jpeg'],
@@ -129,7 +136,7 @@ final class Attachment extends Model
         $originalName = self::cleanName((string) ($file['name'] ?? 'fichier'));
         $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
         if (!isset(self::ALLOWED[$extension])) {
-            throw HttpException::unprocessable('Format non autorisé. Formats acceptés : Word, Excel, PDF, images (JPG, PNG, GIF, WebP) et ZIP.');
+            throw HttpException::unprocessable('Format non autorisé. Formats acceptés : Word, Excel, PowerPoint, OpenDocument, PDF, images et ZIP.');
         }
 
         $mime = (string) (new \finfo(FILEINFO_MIME_TYPE))->file($tmp);

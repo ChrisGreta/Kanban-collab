@@ -34,7 +34,7 @@ final class AdminController extends BaseController
         $this->listUsers($user);
     }
 
-    public function deploy(string $sub = ''): never
+    public function deploy(string $sub = '', string $file = ''): never
     {
         App::requireAdmin();
 
@@ -52,6 +52,17 @@ final class AdminController extends BaseController
             }
             $this->redirect('/admin/deploy');
         }
+        if ($sub === 'download') {
+            if (!preg_match('/^kanban-(?:auto-)?[0-9-]+\.sql(?:\.gz)?$/D', $file)) {
+                throw new \App\Core\HttpException(404, 'Sauvegarde introuvable.');
+            }
+            $backup = STORAGE_PATH . '/backups/' . $file;
+            if (!is_file($backup) || !is_readable($backup)) {
+                throw new \App\Core\HttpException(404, 'Sauvegarde introuvable.');
+            }
+            $content = (string) file_get_contents($backup);
+            \App\Core\Response::download($content, $file, str_ends_with($file, '.gz') ? 'application/gzip' : 'application/sql');
+        }
 
         $readmeFile = BASE_PATH . '/README.md';
         $deployLogFile = BASE_PATH . '/kanban-deploy.log';
@@ -62,7 +73,19 @@ final class AdminController extends BaseController
             'readme' => is_file($readmeFile) ? (string) file_get_contents($readmeFile) : '',
             'deployLog' => self::readLogTail($deployLogFile),
             'deployLogUpdatedAt' => is_file($deployLogFile) ? date('Y-m-d H:i:s', (int) filemtime($deployLogFile)) : null,
+            'backups' => self::listBackups(),
         ]);
+    }
+
+    private static function listBackups(): array
+    {
+        $files = glob(STORAGE_PATH . '/backups/kanban-*.sql*') ?: [];
+        rsort($files);
+        return array_slice(array_map(static fn(string $file): array => [
+            'name' => basename($file),
+            'size' => (int) filesize($file),
+            'modified' => date('Y-m-d H:i:s', (int) filemtime($file)),
+        ], $files), 0, 20);
     }
 
     private static function readLogTail(string $file, int $maxBytes = 500 * 1024): string
@@ -242,7 +265,26 @@ final class AdminController extends BaseController
         }
 
         try {
-            $statements = Database::runSqlFile($temporary);
+            $restoreFile = $temporary;
+            $decoded = null;
+            if (str_ends_with(strtolower((string) ($file['name'] ?? '')), '.gz')) {
+                $gzip = @file_get_contents($temporary);
+                $decoded = $gzip === false ? false : @gzdecode($gzip);
+                if ($decoded === false) {
+                    throw new \RuntimeException('Archive de sauvegarde illisible.');
+                }
+                $restoreFile = tempnam(sys_get_temp_dir(), 'kanban-restore-');
+                if ($restoreFile === false || file_put_contents($restoreFile, $decoded) === false) {
+                    throw new \RuntimeException('Impossible de préparer la sauvegarde compressée.');
+                }
+            }
+            try {
+                $statements = Database::runSqlFile($restoreFile);
+            } finally {
+                if ($restoreFile !== $temporary && is_file($restoreFile)) {
+                    @unlink($restoreFile);
+                }
+            }
             $this->flash('success', "Restauration terminée ($statements instructions exécutées).");
         } catch (\Throwable $e) {
             $this->flash('error', 'Échec de la restauration : ' . $e->getMessage());

@@ -17,6 +17,7 @@ final class Migrations
         '009-member-authors' => ['Auteurs membres des commentaires et pièces jointes', 'migrate-member-authors.php'],
         '010-contributor-card-members' => ['Affectation des contributeurs aux cartes', 'migrate-contributor-card-members.php'],
         '011-member-avatars' => ['Avatars des membres et utilisateurs', 'migrate-member-avatars.php'],
+        '012-card-revisions' => ['Protection des modifications simultanées', 'migrate-card-revisions.php'],
     ];
 
     private static function table(): string

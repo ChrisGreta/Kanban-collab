@@ -5,6 +5,7 @@ $canEdit = in_array((int) $board['member_id'], $assignedIds, true);
 $formId = 'member-card-form-' . $cardId;
 ?>
 <dialog class="modal" id="member-card-<?= $cardId ?>" aria-labelledby="member-card-title-<?= $cardId ?>">
+    <input type="hidden" form="<?= e($formId) ?>" name="revision" value="<?= (int) ($card['revision'] ?? 1) ?>">
     <?php if ($canEdit): ?>
         <form id="<?= e($formId) ?>" method="post">
             <?= csrf_field() ?>
@@ -178,9 +179,9 @@ $formId = 'member-card-form-' . $cardId;
                         <?= csrf_field() ?>
                         <input type="hidden" name="card_id" value="<?= $cardId ?>">
                         <input type="hidden" name="action" value="attachment_add">
-                        <input type="file" name="file" required data-member-attachment-input accept=".pdf,.doc,.docx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.gif,.webp">
+                        <input type="file" name="file" required data-member-attachment-input accept=".pdf,.doc,.docx,.dotx,.odt,.xls,.xlsx,.xltx,.ods,.pptx,.odp,.zip,.jpg,.jpeg,.png,.gif,.webp">
                         <button class="btn btn--sm" type="submit" data-member-attachment-button>+ Ajouter un fichier</button>
-                        <span class="hint">Word, Excel, PDF, images et ZIP — 20 Mo maximum.</span>
+                        <span class="hint">Word, Excel, PowerPoint, OpenDocument, PDF, images et ZIP — 20 Mo maximum.</span>
                     </form>
                 <?php endif; ?>
             </div>

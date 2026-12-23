@@ -754,6 +754,7 @@ async function saveCard() {
         column_id: Number(modal.querySelector('[data-card-column-select]').value || 0),
         completed: modal.querySelector('[data-card-completed]').checked,
         emoji: modal.querySelector('[data-emoji-btn]').dataset.emoji || null,
+        revision: Number(ctx.editing.revision || 0),
     };
 
     if (!payload.title) {
@@ -770,6 +771,9 @@ async function saveCard() {
         toast.success('Carte enregistrée.');
     } catch (error) {
         if (error.details?.title) return toast.error(error.details.title);
+        if (error.status === 409) {
+            await openCardModal(cardId);
+        }
         toast.error(error.message);
     }
 }
@@ -779,11 +783,17 @@ async function saveLabels() {
     const ids = [...document.querySelectorAll('[data-card-labelset] .chip.is-on')]
         .map((chip) => Number(chip.dataset.labelId));
     try {
-        const updated = await api.post(`/cards/${cardId}/labels`, { label_ids: ids });
+        const updated = await api.post(`/cards/${cardId}/labels`, {
+            label_ids: ids,
+            revision: Number(ctx.editing.revision || 0),
+        });
         Object.assign(ctx.editing, updated);
         ctx.cards.set(cardId, updated);
         renderColumns();
     } catch (error) {
+        if (error.status === 409) {
+            await openCardModal(cardId);
+        }
         toast.error(error.message);
     }
 }
@@ -979,7 +989,7 @@ function openColumnModal(column) {
     };
 
     modal.querySelector('[data-action="delete-column"]').onclick = async () => {
-        if (!confirm('Supprimer cette colonne et toutes ses cartes ?')) return;
+        if (!confirm('Supprimer définitivement cette colonne ? Les colonnes contenant des cartes sont protégées et ne peuvent pas être supprimées.')) return;
         try {
             await api.remove(`/columns/${ctx.editingColumn.id}`);
             ctx.columns = ctx.columns.filter((c) => c.id !== ctx.editingColumn.id);

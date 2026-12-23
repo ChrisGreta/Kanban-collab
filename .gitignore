@@ -1,3 +1,5 @@
 /config/config.php
 /kanban-deploy.log
 /kanban-deploy.log.*
+/storage/backups/*
+!/storage/backups/.htaccess

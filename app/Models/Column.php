@@ -82,4 +82,12 @@ final class Column extends Model
             ['c' => $columnId]
         );
     }
+
+    public static function allCardCount(int $columnId): int
+    {
+        return (int) Database::fetchColumn(
+            'SELECT COUNT(*) FROM `' . Card::tableName() . '` WHERE column_id = :c',
+            ['c' => $columnId]
+        );
+    }
 }

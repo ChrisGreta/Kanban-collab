@@ -224,6 +224,7 @@ final class ReadOnlyBoardController extends BaseController
                 throw HttpException::unprocessable('Colonne invalide.');
             }
             $description = (string) ($data['description'] ?? '');
+            $expectedRevision = Request::int('revision', 0);
             $patch = [
                 'title' => $data['title'],
                 'emoji' => \App\Support\Emoji::normalize(Request::str('emoji')),
@@ -240,7 +241,7 @@ final class ReadOnlyBoardController extends BaseController
             if ($columnId !== (int) $card['column_id']) {
                 $patch['position'] = Card::nextPosition($columnId);
             }
-            Card::modify((int) $cardId, $patch);
+            Card::modify((int) $cardId, $patch, $expectedRevision > 0 ? $expectedRevision : null);
             $labelIds = Request::input('label_ids', []);
             if (!is_array($labelIds)) {
                 throw HttpException::unprocessable('Liste d’étiquettes invalide.');

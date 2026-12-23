@@ -207,9 +207,9 @@
                     <span class="field__label">Pièces jointes</span>
                     <ul class="attachments" data-attachments></ul>
                     <input type="file" data-attachment-input hidden
-                           accept=".pdf,.doc,.docx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.gif,.webp,image/*">
+                           accept=".pdf,.doc,.docx,.dotx,.odt,.xls,.xlsx,.xltx,.ods,.pptx,.odp,.zip,.jpg,.jpeg,.png,.gif,.webp,image/*">
                     <button class="btn btn--sm" type="button" data-action="add-attachment">+ Ajouter un fichier</button>
-                    <span class="hint">Word, Excel, PDF, images et ZIP — 20 Mo maximum.</span>
+                    <span class="hint">Word, Excel, PowerPoint, OpenDocument, PDF, images et ZIP — 20 Mo maximum.</span>
                 </div>
                 <div class="modal__side-actions" data-restricted>
                     <button class="btn btn--ghost btn--sm" type="button" data-action="duplicate-card">Dupliquer la carte</button>
