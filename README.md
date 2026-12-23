@@ -46,8 +46,8 @@ sans Docker, installation par simple dépôt FTP.
   ODS, PPTX, ODP, PDF, images et ZIP.
 - **Protection des données** : suppression d'une colonne bloquée tant qu'elle
   contient des cartes, détection des modifications concurrentes, sauvegardes
-  automatiques compressées toutes les 15 minutes et restaurables depuis
-  l'administration.
+  automatiques compressées toutes les 15 minutes avec rétention quotidienne,
+  hebdomadaire et mensuelle.
 
 Modules préparés mais désactivés par défaut : **pièces jointes** (table créée,
 upload non développé, mention « fonctionnalité à venir » dans l'interface),
@@ -247,8 +247,13 @@ php database/migrate-card-revisions.php
 
 ### 3.7 Sauvegarde MySQL automatique
 
-Le script `database/backup-cron.php` produit un export compressé dans
-`storage/backups/`, évite les exécutions simultanées et conserve 30 jours :
+Le script `database/backup-cron.php` produit des exports compressés dans
+`storage/backups/` et évite les exécutions simultanées. Il conserve :
+
+- tous les points de 15 minutes du jour en cours ;
+- un point quotidien pendant 15 jours ;
+- un point hebdomadaire pendant 9 semaines ;
+- un point mensuel pendant 1 an.
 
 ```cron
 */15 * * * * cd /home/ruki5964/code_app_ia/kanban && /usr/bin/php database/backup-cron.php >> storage/logs/backup-cron.log 2>&1

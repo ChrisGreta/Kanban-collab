@@ -107,7 +107,6 @@
 
 <template id="tpl-card">
     <article class="card" data-card-id="" draggable="true" tabindex="0">
-        <div class="card__labels" data-card-labels></div>
         <h3 class="card__title"><span data-card-title></span><span class="card__emoji" data-card-emoji hidden></span></h3>
         <div class="card__badges">
             <span class="card__due" data-card-due hidden></span>
@@ -118,6 +117,7 @@
         <p class="card__desc" data-card-desc hidden></p>
         <footer class="card__foot">
             <span class="card__assignees" data-card-assignees></span>
+            <span class="card__labels" data-card-labels></span>
         </footer>
     </article>
 </template>

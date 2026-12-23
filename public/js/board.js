@@ -764,9 +764,16 @@ async function saveCard() {
 
     try {
         const updated = await api.put(`/cards/${cardId}`, payload);
+        const previousColumnId = Number(ctx.editing.column_id);
         Object.assign(ctx.editing, updated);
         ctx.cards.set(cardId, updated);
-        redistribute(cardId, Number(updated.column_id));
+        if (previousColumnId !== Number(updated.column_id)) {
+            redistribute(cardId, Number(updated.column_id));
+        } else {
+            ctx.columns.forEach((column) => {
+                column.cards = (column.cards || []).map((card) => Number(card.id) === cardId ? updated : card);
+            });
+        }
         renderColumns();
         toast.success('Carte enregistrée.');
     } catch (error) {

@@ -8,14 +8,6 @@
          data-due-date="<?= e($card['due_date'] ?? '') ?>"<?= !empty($canEdit) ? ' draggable="true"' : '' ?>
          <?php endif; ?> tabindex="0"
          style="--card-accent: <?= e($card['labels'][0]['color'] ?? 'transparent') ?>">
-    <?php if ($card['labels'] !== []): ?>
-        <div class="card__labels">
-            <?php foreach ($card['labels'] as $label): ?>
-                <span class="chip" style="--chip: <?= e($label['color']) ?>" title="<?= e($label['name']) ?>"><?= e($label['name']) ?></span>
-            <?php endforeach; ?>
-        </div>
-    <?php endif; ?>
-
     <h3 class="card__title"><span><?= e($card['title']) ?></span><?php if (!empty($card['emoji'])): ?><span class="card__emoji"><?= e($card['emoji']) ?></span><?php endif; ?></h3>
 
     <div class="card__badges">
@@ -41,16 +33,25 @@
         <p class="card__desc"><?= e(\App\Support\Str::limit(\App\Support\Sanitizer::plain((string) $card['description']), 120)) ?></p>
     <?php endif; ?>
 
-    <?php if ($card['assignees'] !== []): ?>
+    <?php if ($card['assignees'] !== [] || $card['labels'] !== []): ?>
         <footer class="card__foot">
-            <span class="card__assignees">
-                <?php foreach ($card['assignees'] as $assignee): ?>
-                    <span class="avatar avatar--sm" style="--avatar: <?= e($assignee['color']) ?>"
-                          title="<?= e($assignee['name']) ?>">
-                        <?php if (!empty($assignee['avatar_url'])): ?><img class="avatar__image" src="<?= e($assignee['avatar_url']) ?>" alt=""><?php else: ?><?= e($assignee['initials']) ?><?php endif; ?>
-                    </span>
-                <?php endforeach; ?>
-            </span>
+            <?php if ($card['assignees'] !== []): ?>
+                <span class="card__assignees">
+                    <?php foreach ($card['assignees'] as $assignee): ?>
+                        <span class="avatar avatar--sm" style="--avatar: <?= e($assignee['color']) ?>"
+                              title="<?= e($assignee['name']) ?>">
+                            <?php if (!empty($assignee['avatar_url'])): ?><img class="avatar__image" src="<?= e($assignee['avatar_url']) ?>" alt=""><?php else: ?><?= e($assignee['initials']) ?><?php endif; ?>
+                        </span>
+                    <?php endforeach; ?>
+                </span>
+            <?php endif; ?>
+            <?php if ($card['labels'] !== []): ?>
+                <span class="card__labels">
+                    <?php foreach ($card['labels'] as $label): ?>
+                        <span class="chip" style="--chip: <?= e($label['color']) ?>" title="<?= e($label['name']) ?>"><?= e($label['name']) ?></span>
+                    <?php endforeach; ?>
+                </span>
+            <?php endif; ?>
         </footer>
     <?php endif; ?>
 </article>

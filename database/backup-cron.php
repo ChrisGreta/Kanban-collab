@@ -48,7 +48,8 @@ if ($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) {
 
 try {
     $sql = \App\Controllers\Web\AdminController::dump();
-    $filename = $directory . '/kanban-auto-' . date('Ymd-His') . '.sql.gz';
+    $now = new DateTimeImmutable();
+    $filename = $directory . '/kanban-15m-' . $now->format('Ymd-His') . '.sql.gz';
     $compressed = function_exists('gzencode') ? gzencode($sql, 6) : false;
     $contents = $compressed === false ? $sql : $compressed;
     if ($compressed === false) {
@@ -61,13 +62,22 @@ try {
         throw new RuntimeException('Écriture de la sauvegarde impossible.');
     }
 
-    $retention = (new DateTimeImmutable('-30 days'))->getTimestamp();
-    foreach (glob($directory . '/kanban-auto-*.sql*') ?: [] as $file) {
-        $modified = filemtime($file);
-        if ($modified !== false && $modified < $retention) {
-            @unlink($file);
+    $snapshots = [
+        'day' => $directory . '/kanban-day-' . $now->format('Y-m-d') . '.sql',
+        'week' => $directory . '/kanban-week-' . $now->format('o-\WW') . '.sql',
+        'month' => $directory . '/kanban-month-' . $now->format('Y-m') . '.sql',
+    ];
+    foreach ($snapshots as $extensionTarget) {
+        $extensionTarget .= $compressed === false ? '' : '.gz';
+        if (!is_file($extensionTarget) && !copy($filename, $extensionTarget)) {
+            throw new RuntimeException('Création du point de conservation périodique impossible.');
         }
     }
+
+    cleanupCurrentDay($directory);
+    selfCleanup($directory . '/kanban-day-*.sql*', 15);
+    selfCleanup($directory . '/kanban-week-*.sql*', 63);
+    selfCleanup($directory . '/kanban-month-*.sql*', 366);
     echo '[' . date('Y-m-d H:i:s') . "] Sauvegarde créée : " . basename($filename) . ' (' . number_format(strlen($contents)) . " octets)\n";
 } catch (Throwable $exception) {
     fwrite(STDERR, '[' . date('Y-m-d H:i:s') . '] Échec : ' . $exception->getMessage() . "\n");
@@ -75,4 +85,25 @@ try {
 } finally {
     flock($lock, LOCK_UN);
     fclose($lock);
+}
+
+function selfCleanup(string $pattern, int $days): void
+{
+    $cutoff = (new DateTimeImmutable("-$days days"))->getTimestamp();
+    foreach (glob($pattern) ?: [] as $file) {
+        $modified = filemtime($file);
+        if ($modified !== false && $modified < $cutoff) {
+            @unlink($file);
+        }
+    }
+}
+
+function cleanupCurrentDay(string $directory): void
+{
+    $prefix = 'kanban-15m-' . date('Ymd') . '-';
+    foreach (glob($directory . '/kanban-15m-*.sql*') ?: [] as $file) {
+        if (!str_starts_with(basename($file), $prefix)) {
+            @unlink($file);
+        }
+    }
 }

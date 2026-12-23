@@ -142,18 +142,20 @@ final class CardApiController extends BaseApiController
             : null;
 
         $columnId = (int) $before['column_id'];
+        $position = (int) $before['position'];
         if (!empty($data['column_id']) && (int) $data['column_id'] !== $columnId) {
             $target = (int) $data['column_id'];
             if (!Column::belongsTo($target, (int) $board['id'])) {
                 throw HttpException::unprocessable('Données invalides.', ['column_id' => 'Cette colonne n\'appartient pas au tableau.']);
             }
             $columnId = $target;
+            $position = Card::nextPosition($target);
         }
 
         $wasCompleted = $before['completed_at'] !== null;
         $isCompleted = (bool) $data['completed'];
 
-        Database::transaction(static function () use ($cardId, $data, $columnId, $isCompleted, $before, $memberIds, $emoji, $expectedRevision): void {
+        Database::transaction(static function () use ($cardId, $data, $columnId, $position, $isCompleted, $before, $memberIds, $emoji, $expectedRevision): void {
             $locked = Database::fetch('SELECT * FROM `' . Card::tableName() . '` WHERE id = :id FOR UPDATE', ['id' => $cardId]);
             if ($locked === null) {
                 throw HttpException::notFound('Carte introuvable.');
@@ -166,6 +168,7 @@ final class CardApiController extends BaseApiController
                 'due_date'     => $data['due_date'],
                 'priority'     => $data['priority'],
                 'column_id'    => $columnId,
+                'position'     => $position,
                 'completed_at' => $isCompleted ? ($before['completed_at'] ?: now()) : null,
                 'updated_at'   => now(),
             ], $expectedRevision);

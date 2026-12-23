@@ -91,6 +91,7 @@ $showTour = !empty($currentUser) && empty($isJunior) && \App\Core\Session::get('
                         <a href="<?= url('/settings') ?>">Mon compte</a>
                         <?php if (empty($isJunior)): ?>
                         <?php if ($isAdmin): ?><a href="<?= url('/admin') ?>">Administration</a><?php endif; ?>
+                        <?php if (!$isAdmin): ?><a href="<?= url('/admin/maintenance') ?>">Sauvegarde et restauration</a><?php endif; ?>
                         <a href="<?= url('/calendar') ?>">Calendrier</a>
                         <button type="button" data-action="start-tour">Visite guidée</button>
                         <?php endif; ?>

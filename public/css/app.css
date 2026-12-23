@@ -578,7 +578,9 @@ select { cursor: pointer; }
 .card.is-ghost { opacity: .35; }
 .card--complete .card__title { color: var(--text-muted); text-decoration: line-through; }
 
-.card__labels { display: flex; flex-wrap: wrap; gap: 4px; }
+.card__labels { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; min-width: 0; margin-left: auto; }
+.card__foot { display: flex; align-items: center; gap: var(--space-2); }
+.card__assignees { flex: none; }
 .chip {
     display: inline-flex; align-items: center;
     padding: 2px 8px; border-radius: var(--radius-pill);

@@ -53,7 +53,7 @@ final class AdminController extends BaseController
             $this->redirect('/admin/deploy');
         }
         if ($sub === 'download') {
-            if (!preg_match('/^kanban-(?:auto-)?[0-9-]+\.sql(?:\.gz)?$/D', $file)) {
+            if (!preg_match('/^kanban-(?:15m-[0-9-]+|day-[0-9-]+|week-[0-9W-]+|month-[0-9-]+|[0-9-]+|auto-[0-9-]+)\.sql(?:\.gz)?$/D', $file)) {
                 throw new \App\Core\HttpException(404, 'Sauvegarde introuvable.');
             }
             $backup = STORAGE_PATH . '/backups/' . $file;
@@ -85,7 +85,11 @@ final class AdminController extends BaseController
             'name' => basename($file),
             'size' => (int) filesize($file),
             'modified' => date('Y-m-d H:i:s', (int) filemtime($file)),
-        ], $files), 0, 20);
+            'tier' => str_starts_with(basename($file), 'kanban-15m-') ? '15 minutes'
+                : (str_starts_with(basename($file), 'kanban-day-') ? 'Jour'
+                    : (str_starts_with(basename($file), 'kanban-week-') ? 'Semaine'
+                        : (str_starts_with(basename($file), 'kanban-month-') ? 'Mois' : 'Ancienne'))),
+        ], $files), 0, 200);
     }
 
     private static function readLogTail(string $file, int $maxBytes = 500 * 1024): string
@@ -114,15 +118,20 @@ final class AdminController extends BaseController
 
     public function maintenance(string $sub = ''): never
     {
-        App::requireAdmin();
+        $user = App::requireUser();
+        if (!in_array($user['role'], [User::ROLE_ADMIN, User::ROLE_CONTRIBUTOR], true)) {
+            throw new \App\Core\HttpException(403, 'Cette page est réservée aux contributeurs.');
+        }
 
         if ($sub === 'backup') {
+            $this->verifyBackupPermission();
             $this->backup();
         }
         if ($sub === 'restore') {
             $this->restore();
         }
         if ($sub === 'migrate') {
+            App::requireAdmin();
             $this->migrate();
         }
 
@@ -132,7 +141,16 @@ final class AdminController extends BaseController
             'tab'       => 'maintenance',
             'backupDir' => Config::get('app.upload_dir'),
             'migrationStatus' => Migrations::status(),
+            'canMigrate' => $user['role'] === User::ROLE_ADMIN,
         ]);
+    }
+
+    private function verifyBackupPermission(): void
+    {
+        $user = App::requireUser();
+        if (!in_array($user['role'], [User::ROLE_ADMIN, User::ROLE_CONTRIBUTOR], true)) {
+            throw new \App\Core\HttpException(403, 'Action réservée aux contributeurs.');
+        }
     }
 
     // -----------------------------------------------------------------
@@ -227,7 +245,7 @@ final class AdminController extends BaseController
     /** Télécharge un dump complet (structure + données). */
     public function backup(): never
     {
-        App::requireAdmin();
+        $this->verifyBackupPermission();
 
         $sql = self::dump();
 
@@ -243,8 +261,16 @@ final class AdminController extends BaseController
     /** Restaure une sauvegarde .sql déposée par l'administrateur. */
     public function restore(): never
     {
-        App::requireAdmin();
+        $this->verifyBackupPermission();
         $this->verifyCsrf();
+        if (Request::str('restore_confirmation') !== 'RESTAURER') {
+            $this->flash('error', 'Saisissez exactement RESTAURER pour confirmer cette opération destructive.');
+            $this->redirect('/admin/maintenance');
+        }
+        if (!Request::bool('restore_confirmed')) {
+            $this->flash('error', 'Confirmez que les contributeurs sont prévenus et qu’une sauvegarde récente existe.');
+            $this->redirect('/admin/maintenance');
+        }
 
         $file = $_FILES['backup'] ?? null;
         if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
