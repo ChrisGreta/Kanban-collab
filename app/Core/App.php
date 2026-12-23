@@ -65,7 +65,12 @@ final class App
     {
         $user = User::current();
         if ($user === null) {
-            $target = $_SERVER['REQUEST_URI'] ?? '/';
+            $target = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+            // url() ajoute déjà le préfixe de base_url : on le retire pour éviter /kanban/kanban/...
+            $basePath = rtrim((string) (parse_url((string) Config::get('app.base_url', ''), PHP_URL_PATH) ?: ''), '/');
+            if ($basePath !== '' && str_starts_with($target, $basePath)) {
+                $target = substr($target, strlen($basePath)) ?: '/';
+            }
             Response::redirect('/login?redirect=' . urlencode($target));
         }
         return $user;
