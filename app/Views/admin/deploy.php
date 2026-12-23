@@ -5,12 +5,26 @@
         <h2>Déploiement de l’application</h2>
         <p class="panel__sub">Version <?= e($appVersion) ?> · jeton actuel <?= e($deploymentToken) ?></p>
     </header>
-    <p>Après avoir déposé une nouvelle version des fichiers sur le serveur, forcez le renouvellement des ressources CSS, JavaScript et PWA.</p>
-    <p class="hint">Cette action n’écrase ni le code, ni la base de données, ni <code>config/config.php</code>. Elle provoque le rechargement des fichiers statiques lors des prochaines visites.</p>
-    <form method="post" action="<?= url('/admin/deploy/refresh') ?>">
-        <?= csrf_field() ?>
-        <button class="btn btn--primary" type="submit">Forcer la mise à jour</button>
-    </form>
+    <p>Récupérez immédiatement la branche <code>main</code>, puis renouvelez les ressources CSS, JavaScript et PWA.</p>
+    <p class="hint">Le déploiement utilise <code>git pull --ff-only</code> : il s’arrête si le serveur contient des modifications locales. Il ne remplace ni la configuration ni la base de données.</p>
+    <div class="btnrow">
+        <form method="post" action="<?= url('/admin/deploy/pull') ?>">
+            <?= csrf_field() ?>
+            <button class="btn btn--primary" type="submit"
+                    onclick="return confirm('Récupérer et déployer la dernière version de main ?');">Récupérer la mise à jour</button>
+        </form>
+        <form method="post" action="<?= url('/admin/deploy/refresh') ?>">
+            <?= csrf_field() ?>
+            <button class="btn btn--ghost" type="submit">Renouveler seulement le cache</button>
+        </form>
+    </div>
+    <?php if ($pullResult !== null): ?>
+        <div class="deploy-result<?= !empty($pullResult['success']) ? ' deploy-result--success' : ' deploy-result--error' ?>">
+            <strong><?= !empty($pullResult['success']) ? 'Mise à jour réussie' : 'Échec de la mise à jour' ?></strong>
+            <span>Code de sortie : <?= (int) ($pullResult['exit_code'] ?? 1) ?></span>
+            <pre><?= e($pullResult['output'] ?? '') ?></pre>
+        </div>
+    <?php endif; ?>
 </section>
 
 <section class="panel">

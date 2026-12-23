@@ -52,6 +52,29 @@ final class AdminController extends BaseController
             }
             $this->redirect('/admin/deploy');
         }
+        if ($sub === 'pull') {
+            if (Request::method() !== 'POST') {
+                throw new \App\Core\HttpException(405, 'Méthode non autorisée.');
+            }
+            $this->verifyCsrf();
+            $result = Deployment::pull();
+            if ($result['success']) {
+                try {
+                    Deployment::bump();
+                } catch (\Throwable $exception) {
+                    \App\Core\ErrorHandler::log($exception);
+                    $result['success'] = false;
+                    $result['output'] .= "\nLe code est à jour, mais le cache n’a pas pu être invalidé : "
+                        . $exception->getMessage();
+                }
+            }
+            \App\Core\Session::set('deploy_pull_result', $result);
+            $this->flash(
+                $result['success'] ? 'success' : 'error',
+                $result['success'] ? 'Git pull terminé avec succès.' : 'Git pull impossible. Consultez le résultat ci-dessous.'
+            );
+            $this->redirect('/admin/deploy');
+        }
         if ($sub === 'download') {
             if (!preg_match('/^kanban-(?:15m-[0-9-]+|day-[0-9-]+|week-[0-9W-]+|month-[0-9-]+|[0-9-]+|auto-[0-9-]+)\.sql(?:\.gz)?$/D', $file)) {
                 throw new \App\Core\HttpException(404, 'Sauvegarde introuvable.');
@@ -66,6 +89,8 @@ final class AdminController extends BaseController
 
         $readmeFile = BASE_PATH . '/README.md';
         $deployLogFile = BASE_PATH . '/kanban-deploy.log';
+        $pullResult = \App\Core\Session::get('deploy_pull_result');
+        \App\Core\Session::forget('deploy_pull_result');
         $this->render('admin/deploy', [
             'pageTitle' => 'Déploiement',
             'activeNav' => 'admin',
@@ -74,6 +99,7 @@ final class AdminController extends BaseController
             'deployLog' => self::readLogTail($deployLogFile),
             'deployLogUpdatedAt' => is_file($deployLogFile) ? date('Y-m-d H:i:s', (int) filemtime($deployLogFile)) : null,
             'backups' => self::listBackups(),
+            'pullResult' => is_array($pullResult) ? $pullResult : null,
         ]);
     }
 

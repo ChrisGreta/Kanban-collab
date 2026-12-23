@@ -40,8 +40,9 @@ sans Docker, installation par simple dépôt FTP.
 - **Navigation administrateur réductible** sur ordinateur, mémorisée dans le navigateur.
 - **Export CSV** compatible Excel FR et **sauvegarde / restauration SQL** intégrées.
 - **Déploiement administrateur** : consultation du README, invalidation des
-  ressources en cache après une mise à jour, journal cron des 30 derniers
-  jours, et version visible dans le pied de toutes les pages.
+  ressources en cache après une mise à jour, `git pull --ff-only` avec aperçu
+  du résultat, journal cron des 30 derniers jours, et version visible dans le
+  pied de toutes les pages.
 - **Pièces jointes bureautiques étendues** : DOC/DOCX/DOTX, ODT, XLS/XLSX/XLTX,
   ODS, PPTX, ODP, PDF, images et ZIP.
 - **Protection des données** : suppression d'une colonne bloquée tant qu'elle
